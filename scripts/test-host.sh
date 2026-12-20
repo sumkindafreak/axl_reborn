@@ -21,4 +21,11 @@ if "${repo_root}/.build/pose_preview_cli" NOD 1000 2 >/dev/null 2>&1; then
   echo "FAIL: disabled nod capability accepted" >&2
   exit 1
 fi
-echo "PASS: 3 end-to-end CLI checks"
+calibrated="$("${repo_root}/.build/pose_preview_cli" SPEAKING 500 4 100 900)"
+grep -Fxq "SIM_ONLY,0,1,0,0,500,0,0,0,0" <<<"$calibrated"
+grep -Fxq "SIM_ONLY,500,0,0,0,100,0,0,0,0" <<<"$calibrated"
+if "${repo_root}/.build/pose_preview_cli" SPEAKING 500 4 900 100 >/dev/null 2>&1; then
+  echo "FAIL: reversed simulated jaw endpoints accepted" >&2
+  exit 1
+fi
+echo "PASS: 6 end-to-end CLI checks"

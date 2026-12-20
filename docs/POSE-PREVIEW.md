@@ -14,7 +14,7 @@ From a checkout with Bash and a C++17 compiler:
 
 ```sh
 bash scripts/preview-axl.sh NOD
-bash scripts/preview-axl.sh SPEAKING 600
+bash scripts/preview-axl.sh SPEAKING 600 4 80 900
 bash scripts/preview-axl.sh CURIOUS 1000 2
 bash scripts/test-host.sh
 ```
@@ -30,7 +30,7 @@ not physical capabilities.
 
 Eye, yaw, pitch and roll coordinates are signed indices; jaw is a one-way
 closed-to-open index. The software-only JawRange accepts distinct 0–1000
-endpoints, rejects edits during an active preview, and clamps nothing silently
+endpoints (optional final CLI arguments, in closed/open order), rejects edits during an active preview, and clamps nothing silently
 at the intent boundary. Speaking consumes one bounded envelope sample at a time
 and returns to the model's closed position after 500 ms without a new sample.
 One-shot gestures settle to neutral after 400 ms. The figures are preview
