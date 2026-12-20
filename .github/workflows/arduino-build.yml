@@ -1,0 +1,36 @@
+name: Arduino ESP32-S3 compile
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arduino:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install tested Arduino ESP32 core
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.11
+      - name: Compile AXL bench sketch
+        run: |
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc --warnings all --output-dir .build/arduino firmware/AXL_Bench
+      - name: Package Arduino IDE sketch
+        run: |
+          mkdir -p .build/package
+          cd firmware
+          zip -r ../.build/package/AXL_Bench_Arduino_0.1.1.zip AXL_Bench
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AXL_Bench_Arduino_0.1.1
+          path: .build/package/AXL_Bench_Arduino_0.1.1.zip
+          if-no-files-found: error

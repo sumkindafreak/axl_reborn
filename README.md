@@ -1,15 +1,16 @@
 # AXL Reborn
 
-**AXL OS v0.1.0 — The Reawakening** · Development foundation
+**AXL OS v0.1.0 — The Reawakening** · Arduino IDE bench commissioning
 
 An independent AI animatronic control platform for AXL, an existing InMoov robot with the original head, motorised eyes and jaw, and a three-piston neck. The intended system reuses ASTRO's conversation, browser Studio, motion scheduling and transport while replacing its FRITZ-specific hardware mapping with an AXL-specific implementation.
 
 ## Current status
 
-This is a **host-only development foundation**, not firmware to flash. It contains a pinned upstream reference, a provisional hardware inventory, a simulation-only command gate and regression tests. No physical servo has been driven or calibrated; no ESP32 build has been performed. The upstream submodule is unchanged. MyRobotLab is not a runtime dependency of the planned system.
+The repository now includes **AXL Bench v0.1.1**, a complete Arduino IDE sketch for logic-only ESP32-S3 commissioning, PCA9685 diagnostics and optional MPU6050 tilt telemetry. This is not a powered-motion release; disconnect servo power and support the neck. The host simulation and its regression tests remain available. No physical servo has been driven or calibrated. The upstream submodule is unchanged. MyRobotLab is not a runtime dependency of the planned system.
 
 ## Start here
 
+- [Arduino IDE bench setup and command guide](docs/ARDUINO-BENCH.md)
 - [Architecture and work plan](docs/ARCHITECTURE.md)
 - [Hardware and bench commissioning](docs/BENCH-COMMISSIONING.md)
 - [Development tracker](docs/DEVELOPMENT.md)
@@ -24,7 +25,7 @@ On a machine with Bash and a C++17 compiler installed:
 bash scripts/test-host.sh
 ```
 
-No API keys, internet access, servos, ESP32 or external C++ libraries are required. The tests exercise simulated pulse planning only. They do not prove mechanical safety.
+No API keys, internet access, servos, ESP32 or external C++ libraries are required. The tests exercise simulated pulse planning and the Arduino bench core with a fake I2C bus. They do not prove mechanical safety.
 
 ## Upstream reference
 

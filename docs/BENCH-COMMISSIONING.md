@@ -1,12 +1,13 @@
 # AXL bench commissioning — required before powered motion
 
-This is a planning and recording checklist, not an instruction to energise unknown hardware.
+This is a planning and recording checklist, not an instruction to energise unknown hardware. The [Arduino bench guide](ARDUINO-BENCH.md) covers logic-only testing with servo power disconnected.
 
 ## 1. Inventory with power disconnected
 
 - Photograph and identify the head rotation actuator, eye linkage, jaw actuator and all three neck pistons. Confirm whether the eyes are mechanically linked on each axis.
 - Record the exact ESP32-S3 board model and exposed pins, PCA9685 wiring, servo models, manufacturer-rated voltage and current, power distribution and fuse protection.
 - Record each actuator's control type (position servo vs continuous rotation or modified feedback). Confirm the existing wiring supports the planned controller before connecting it.
+- If an MPU6050 is installed in the skull, record mounting orientation and confirm 3.3 V-compatible I2C logic. Treat static tilt as diagnostic until independently calibrated.
 - Mechanically support the head/neck against gravity. Identify pinch and crush points. Keep hands and faces clear during any motion.
 - Determine a safe physical stop design including power interruption, support against falling, and local reset. A software stop alone must not be treated as a hardware emergency stop.
 
