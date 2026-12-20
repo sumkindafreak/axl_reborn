@@ -1,0 +1,4 @@
+repository=https://github.com/chiragbadhe/ASTRO.git
+commit=aa0123fb196847f33c0604a3f0cc083ecdbc19de
+path=upstream/ASTRO
+license=MIT (ASTRO's own code and documentation only)

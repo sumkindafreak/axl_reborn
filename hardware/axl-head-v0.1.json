@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "profile": "axl-original-head-three-piston-neck",
+  "status": "provisional_not_for_hardware",
+  "confirmed_by_owner": ["original InMoov head", "motorised eyes and jaw", "three-piston neck"],
+  "proposed_controller": {"family": "ESP32-S3", "board_model": null, "flash_mb": null, "psram_mb": null, "sda_gpio": null, "scl_gpio": null, "estop_sense_gpio": null},
+  "proposed_pwm": {"device": "PCA9685", "i2c_address": 64, "frequency_hz": 50, "verified": false},
+  "servo_power": {"rated_voltage_v": null, "rated_current_a": null, "fuse_rating_a": null, "distribution_verified": false},
+  "actuators": [
+    {"id": "eye_x", "proposed_channel": 0, "model": null, "verified": false},
+    {"id": "eye_y", "proposed_channel": 1, "model": null, "verified": false},
+    {"id": "jaw", "proposed_channel": 2, "model": null, "verified": false},
+    {"id": "head_yaw", "proposed_channel": 3, "model": null, "verified": false},
+    {"id": "neck_front", "proposed_channel": 4, "model": null, "verified": false},
+    {"id": "neck_left", "proposed_channel": 5, "model": null, "verified": false},
+    {"id": "neck_right", "proposed_channel": 6, "model": null, "verified": false}
+  ],
+  "physical_arming_allowed": false,
+  "notes": "Linked eyes and separate yaw are assumptions to inspect; channels are proposed, not wiring instructions. Actual servo ratings, safe positions, board pinout, linkage geometry and coordinated neck trajectories remain unknown. No physical calibration is stored in this public profile."
+}

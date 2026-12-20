@@ -1,0 +1,40 @@
+# AXL Reborn
+
+**AXL OS v0.1.0 — The Reawakening** · Development foundation
+
+An independent AI animatronic control platform for AXL, an existing InMoov robot with the original head, motorised eyes and jaw, and a three-piston neck. The intended system reuses ASTRO's conversation, browser Studio, motion scheduling and transport while replacing its FRITZ-specific hardware mapping with an AXL-specific implementation.
+
+## Current status
+
+This is a **host-only development foundation**, not firmware to flash. It contains a pinned upstream reference, a provisional hardware inventory, a simulation-only command gate and regression tests. No physical servo has been driven or calibrated; no ESP32 build has been performed. The upstream submodule is unchanged. MyRobotLab is not a runtime dependency of the planned system.
+
+## Start here
+
+- [Architecture and work plan](docs/ARCHITECTURE.md)
+- [Hardware and bench commissioning](docs/BENCH-COMMISSIONING.md)
+- [Development tracker](docs/DEVELOPMENT.md)
+- [Provisional hardware profile](hardware/axl-head-v0.1.json)
+- [Upstream attribution and licence](NOTICE.md)
+
+## Run the host tests
+
+On a machine with Bash and a C++17 compiler installed:
+
+```bash
+bash scripts/test-host.sh
+```
+
+No API keys, internet access, servos, ESP32 or external C++ libraries are required. The tests exercise simulated pulse planning only. They do not prove mechanical safety.
+
+## Upstream reference
+
+The ASTRO source is pinned to commit `aa0123fb196847f33c0604a3f0cc083ecdbc19de` in `upstream/ASTRO` (see `upstream.lock`). Initialise it with `git submodule update --init --recursive` when working from a Git clone. Do not upload the upstream firmware unchanged to AXL.
+
+## Non-negotiable development boundaries
+
+- Existing Showduino repositories and firmware remain untouched.
+- AXL boots motion-disabled; only explicit local operator authority may arm physical movement after validated commissioning.
+- AI may request supported named expressions, gaze and gestures, never raw servo pulses, safety operations or firmware changes.
+- No assumed servo ranges, pinout, current rating or neck geometry may become usable physical defaults.
+- The three neck pistons are a coupled mechanism; independent live jogging and generic servo sweeps are prohibited while linked.
+- Keep credentials, Wi-Fi details, local calibration and private diagnostic logs out of Git.
