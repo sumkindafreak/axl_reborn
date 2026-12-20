@@ -6,6 +6,8 @@ An independent AI animatronic control platform for AXL, an existing InMoov robot
 
 ## Current status
 
+The v0.1.2 development branch adds a software-only named pose preview via an offline CSV trace or the Arduino Serial Monitor. It never arms the head. The v0.1.1 diagnostic baseline is preserved below.
+
 The repository now includes **AXL Bench v0.1.1**, a complete Arduino IDE sketch for logic-only ESP32-S3 commissioning, PCA9685 diagnostics and optional MPU6050 tilt telemetry. This is not a powered-motion release; disconnect servo power and support the neck. The host simulation and its regression tests remain available. No physical servo has been driven or calibrated. The upstream submodule is unchanged. MyRobotLab is not a runtime dependency of the planned system.
 
 ## Start here
@@ -13,6 +15,7 @@ The repository now includes **AXL Bench v0.1.1**, a complete Arduino IDE sketch 
 - [Arduino IDE bench setup and command guide](docs/ARDUINO-BENCH.md)
 - [Architecture and work plan](docs/ARCHITECTURE.md)
 - [Hardware and bench commissioning](docs/BENCH-COMMISSIONING.md)
+- [Run the logic-only pose preview](docs/POSE-PREVIEW.md)
 - [Development tracker](docs/DEVELOPMENT.md)
 - [Provisional hardware profile](hardware/axl-head-v0.1.json)
 - [Upstream attribution and licence](NOTICE.md)

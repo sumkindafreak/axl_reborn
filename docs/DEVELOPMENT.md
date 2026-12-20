@@ -10,11 +10,17 @@ Milestone: **AXL OS v0.1.0 — The Reawakening**
 | Host-only motion gate and pose mapping | Implemented | Run `bash scripts/test-host.sh`; synthetic calibration only |
 | ESP32-S3 Arduino logic-only bench | Implemented | Compile against Espressif core 3.3.11; no servo-power bench test yet |
 | MPU6050 optional diagnostics | Implemented | Fake-I2C tests; verify sensor identity, axes and zero on the physical bench |
-| Arduino physical motion adapter | Planned | Verify real hardware, disabled output circuitry, safe local arming and trajectories |
+| Arduino diagnostic adapter | Preserved in v0.1.2 development | 51 fake-I2C checks; serial preview has no actuator route |
+| Arduino physical motion adapter | Blocked on hardware commissioning | Verify real hardware, disabled output circuitry, safe local arming and trajectories |
 | Real neck kinematics and coordinated trajectories | Blocked on mechanical measurements | Verify geometry and safe motion envelopes, load support, speed and acceleration |
-| Studio calibration and simulator adaptation | Planned | AXL-specific anatomy and group commissioning; simulator parity |
+| AXL semantic pose preview | Implemented and host-tested | 2,065 model checks and 3 CLI checks; software-only simulated endpoints and capability masks |
+| Studio calibration and local transport | Planned | Editable physical calibration and authenticated transport not implemented |
 | Brain, voice, jaw and named gestures | Planned | Test simulated dialogue then physical commissioning with AI disabled until approved |
 | Camera/face tracking | Future | Vision design and privacy review |
 | Full hardware verification | Not performed | Owner bench run, recorded stop and fault tests, release approval |
 
 The Arduino logic-only commissioning sketch is included, but no powered-motion release firmware is provided. Do not flash upstream ASTRO's FRITZ firmware on the assembled InMoov.
+
+## Assignment 002 evidence
+
+Baseline `ff094f0` to `554a181` changes only the handover document. Re-ran 1,903 existing motion-gate and 51 fake-I2C checks before development. On this branch all 1,954 baseline checks still pass, plus 2,065 pose preview checks and 3 CLI checks (4,022 total). The pinned Arduino-ESP32 3.3.11 job is the Arduino build gate; see [branch workflow results](https://github.com/sumkindafreak/axl_reborn/actions?query=branch%3Adot%2Faxl-simulation-001) for the exact tested SHA. A compiler pass is not physical acceptance.

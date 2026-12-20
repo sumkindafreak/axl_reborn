@@ -42,6 +42,8 @@ Verify breakout schematics and actual I2C pull-up voltage; never expose ESP32-S3
 
 For testing MPU, place the sensor still on a level table, type `STREAM ON`, then gently change the sensor orientation. Check the pitch and roll axes against the physical movement. An MPU6050 has a 3-axis accelerometer and a 3-axis gyroscope; static pitch/roll estimates use gravity. They can be distorted by movement, vibration and mounting orientation. The sketch exposes raw angular rate, not absolute yaw; no magnetometer or position feedback is present. `ZERO` is not physical head calibration and is not saved. On read failure the module is marked absent, relative reference is cleared, and a fresh `PROBE` is required. No IMU is necessary for PCA diagnostics.
 
+In the v0.1.2 development sketch, `SIM <GESTURE>`, `SIM STATUS` and `SIM RESET` produce software-only preview coordinates. They do not change PCA or MPU diagnostics. See [the preview guide](POSE-PREVIEW.md).
+
 ## Next development gate
 
 Mount an identified IMU rigidly on the skull, record sensor axes, validate raw data and determine the sensor-to-head orientation. Later, after safe neck geometry and trajectories are established, use tilt readings as auxiliary feedback. The MPU cannot establish actuator position or protect against pinch/stall by itself; closed-loop correction and physical safety are not implemented. Do not flash original ASTRO firmware unchanged. No motion, network, OTA or AI runtime is present in this sketch.

@@ -44,6 +44,10 @@ Firmware must own arming and command timeout, calibration validation and range l
 
 The host foundation models explicit operator arm/clear authority, calibration validity, timeout, latched stop and complete group frames. It does not implement electrical stop circuitry, real motion output, trajectory kinematics, network authentication, or physical safety certification. The Arduino logic-only bench firmware implements checked PCA9685 full-off diagnostics and optional MPU6050 telemetry without a PWM-enable path. The upstream ESP-IDF implementation remains reference material; the AXL firmware target is Arduino-ESP32.
 
+## Semantic preview (v0.1.2 development)
+
+The new shared C++ preview models linked gaze, jaw openness and logical yaw/pitch/roll. ASTRO at the pinned revision has 13 FRITZ-specific joints and separate semantic intents; its pulse defaults and unsupported facial anatomy are not imported. The offline CLI and Arduino SIM serial path use the same preview and never link it to a hardware writer. There is no translation from model pitch or roll to individual pistons. See [the preview guide](POSE-PREVIEW.md).
+
 ## Optional skull IMU
 
 MPU6050 shares the I2C bus at 0x68 or 0x69. The Arduino commissioning sketch detects it by identity, samples acceleration and angular velocity and estimates gravity-relative pitch/roll with a temporary zero reference. It reports invalid/stale data and does not drive the neck. Absolute yaw, motor position, closed-loop control and calibrated sensor-to-head transform remain future work.

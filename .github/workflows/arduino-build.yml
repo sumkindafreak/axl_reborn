@@ -28,9 +28,9 @@ jobs:
         run: |
           mkdir -p .build/package
           cd firmware
-          zip -r ../.build/package/AXL_Bench_Arduino_0.1.1.zip AXL_Bench
+          zip -r ../.build/package/AXL_Bench_Arduino_0.1.2-dev.zip AXL_Bench
       - uses: actions/upload-artifact@v4
         with:
-          name: AXL_Bench_Arduino_0.1.1
-          path: .build/package/AXL_Bench_Arduino_0.1.1.zip
+          name: AXL_Bench_Arduino_0.1.2-dev
+          path: .build/package/AXL_Bench_Arduino_0.1.2-dev.zip
           if-no-files-found: error

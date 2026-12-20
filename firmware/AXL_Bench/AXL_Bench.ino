@@ -1,5 +1,5 @@
 /*
-  AXL Reborn | Arduino IDE bench commissioning v0.1.1
+  AXL Reborn | Arduino IDE bench commissioning v0.1.2-dev
   Board target: ESP32-S3 Dev Module, Arduino-ESP32 3.3.11.
   Purpose: logic-only PCA9685 diagnostics and optional MPU6050 tilt telemetry.
   NEVER CONNECT SERVO POWER for this commissioning sketch. No code path enables
@@ -9,6 +9,7 @@
 #include <Wire.h>
 #include <cstring>
 #include "src/BenchCore.hpp"
+#include "src/PosePreview.hpp"
 
 using namespace axl::bench;
 
@@ -57,6 +58,7 @@ public:
   }
 };
 
+axl::preview::Simulator preview; // No reference to Wire, GPIO or a servo driver.
 ArduinoBus bus;
 PcaDiagnostics pca(bus);
 Mpu6050 imu(bus);
@@ -91,6 +93,8 @@ void printHelp() {
   Serial.println(F("  ZERO       set relative pitch/roll reference after one second still"));
   Serial.println(F("  STREAM ON  IMU telemetry at 5 Hz"));
   Serial.println(F("  STREAM OFF stop periodic telemetry"));
+  Serial.println(F("  SIM <name> preview NOD, SHAKE, CURIOUS, THINKING, LISTENING, SPEAKING or IDLE"));
+  Serial.println(F("  SIM STATUS read preview coordinates; SIM RESET discard the preview"));
   Serial.println(F("No ARM, PWM, MOVE, Wi-Fi, OTA or AI commands are exposed in this sketch."));
 }
 
@@ -109,7 +113,7 @@ bool sampleIsFresh(uint32_t now) {
 }
 
 void printStatus() {
-  Serial.println(F("AXL Bench v0.1.1 | Arduino ESP32-S3 | LOGIC ONLY"));
+  Serial.println(F("AXL Bench v0.1.2-dev | Arduino ESP32-S3 | LOGIC ONLY"));
   Serial.printf("I2C: %s SDA=%d SCL=%d Hz=%lu\n", busReady ? "initialised" : "unavailable", PIN_I2C_SDA, PIN_I2C_SCL, static_cast<unsigned long>(I2C_HZ));
   if (busReady) {
     if (pca.probe()) Serial.println(pca.verifyAllOff() ? F("PCA: ACK, all 16 FULL OFF bits read back") : F("PCA: ACK, full-off unverified; servo supply must remain disconnected"));
@@ -131,6 +135,26 @@ void printImu() {
   Serial.println();
 }
 
+void printPreview(uint32_t now) {
+  const auto sample = preview.read(now);
+  const auto& p = sample.pose;
+  Serial.printf("SIM ONLY active=%u eye_x=%d eye_y=%d jaw=%d yaw=%d pitch=%d roll=%d suppressed=%u\n",
+    static_cast<unsigned>(sample.active), p.eyeX, p.eyeY, p.jaw, p.yaw, p.pitch, p.roll,
+    static_cast<unsigned>(sample.suppressed));
+}
+
+void dispatchPreview(const char* line) {
+  const uint32_t now = millis();
+  if (strcmp(line, "STATUS") == 0) { printPreview(now); return; }
+  if (strcmp(line, "RESET") == 0) { preview.reset(); printPreview(now); return; }
+  axl::preview::Gesture gesture{};
+  if (!axl::preview::parse(line, gesture)) { Serial.println(F("ERR unsupported simulation gesture")); return; }
+  if (preview.request(gesture, 700, now) != axl::preview::Result::Accepted) {
+    Serial.println(F("ERR unsupported simulation capability")); return;
+  }
+  printPreview(now);
+}
+
 void dispatchCommand(const char* line) {
   if (strcmp(line, "HELP") == 0) printHelp();
   else if (strcmp(line, "STATUS") == 0) printStatus();
@@ -145,6 +169,7 @@ void dispatchCommand(const char* line) {
     else Serial.println(F("ERR hold the IMU still for at least one second; fresh valid sample required."));
   } else if (strcmp(line, "STREAM ON") == 0) { streamEnabled = true; Serial.println(F("OK telemetry on")); }
   else if (strcmp(line, "STREAM OFF") == 0) { streamEnabled = false; Serial.println(F("OK telemetry off")); }
+  else if (strncmp(line, "SIM ", 4) == 0) dispatchPreview(line + 4);
   else Serial.println(F("ERR unknown command; type HELP."));
 }
 
@@ -187,7 +212,7 @@ void setup() {
   }
   assertOutputDisable(); // first; never enable PWM
   Serial.begin(SERIAL_BAUD);
-  Serial.println(F("\nAXL Reborn Arduino Bench v0.1.1 - SERVO POWER MUST BE DISCONNECTED"));
+  Serial.println(F("\nAXL Reborn Arduino Bench v0.1.2-dev - SERVO POWER MUST BE DISCONNECTED"));
   busReady = Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, I2C_HZ);
   if (busReady) Wire.setTimeOut(20);
   probeDevices();
