@@ -12,6 +12,8 @@ The repository now includes **AXL Bench v0.1.1**, a complete Arduino IDE sketch 
 
 ## Start here
 
+- [Run AXL Local Brain Studio on Windows](docs/LOCAL-BRAIN.md)
+
 - [Arduino IDE bench setup and command guide](docs/ARDUINO-BENCH.md)
 - [Architecture and work plan](docs/ARCHITECTURE.md)
 - [Hardware and bench commissioning](docs/BENCH-COMMISSIONING.md)

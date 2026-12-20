@@ -15,7 +15,8 @@ Milestone: **AXL OS v0.1.0 — The Reawakening**
 | Real neck kinematics and coordinated trajectories | Blocked on mechanical measurements | Verify geometry and safe motion envelopes, load support, speed and acceleration |
 | AXL semantic pose preview | Implemented and host-tested | 2,065 model checks and 6 CLI checks; software-only simulated endpoints and capability masks |
 | Studio calibration and local transport | Planned | Editable physical calibration and authenticated transport not implemented |
-| Brain, voice, jaw and named gestures | Planned | Test simulated dialogue then physical commissioning with AI disabled until approved |
+| Local Brain Studio | Implemented; mock integration tested | PC-hosted Ollama, bounded recent dialogue, optional on-device voice, virtual jaw. Verify on Toby’s PC with a real model. |
+| Powered AI-to-motion link | Not implemented | Physical commissioning and operator approval required first |
 | Camera/face tracking | Future | Vision design and privacy review |
 | Full hardware verification | Not performed | Owner bench run, recorded stop and fault tests, release approval |
 

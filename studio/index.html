@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXL Reborn | Local Studio</title>
+<link rel="stylesheet" href="/studio.css">
+<script src="/studio.js" defer></script>
+<header><span class="mark">AXL<span> / </span>REBORN</span><span class="tag">SIMULATION ONLY</span></header>
+<main>
+<section class="machine" aria-labelledby="machine-title">
+<p class="eyebrow">AXL STUDIO · OFFLINE HARDWARE</p>
+<h1 id="machine-title">The Reawakening</h1>
+<svg id="portrait" viewBox="0 0 360 290" role="img" aria-label="Simulated AXL head with two eyes and a moving jaw">
+ <path class="housing" d="M86 92 111 49 151 28h58l40 21 25 43v87l-36 42H122l-36-42Z"/>
+ <path class="plate" d="M108 83h144v76H108Z"/>
+ <path class="plate" d="M151 43h58v20h-58Z M161 145h38l-8 24h-22Z"/>
+ <circle class="eye" cx="144" cy="120" r="13"/><circle class="eye" cx="216" cy="120" r="13"/>
+ <rect x="136" y="174" width="88" height="34" rx="7" class="mouth"/>
+ <g id="jawGraphic"><path class="housing" d="M123 186h114v25l-24 25h-66l-24-25Z"/><path class="plate" d="M150 205h60v14h-60Z"/></g>
+ <path class="neck" d="M144 242l-24 38m96-38 24 38m-60-40v40"/>
+</svg>
+<div class="readout"><span id="state" role="status">Idle</span><span>Virtual jaw <b id="jaw">0%</b></span></div>
+<p class="hint">The jaw preview follows speech events. It does not measure or drive the robot.</p>
+</section>
+<section class="console" aria-labelledby="console-title">
+<p class="eyebrow">01 / LOCAL CONVERSATION</p><h2 id="console-title">Talk to AXL</h2>
+<div class="models"><label for="model">On-device model</label><select id="model" disabled></select><button id="refresh" type="button">Refresh</button></div>
+<p id="connection" role="status" class="hint">Checking local Ollama…</p>
+<div id="transcript" role="log" aria-live="polite" aria-label="Conversation"><p class="hint">Nothing leaves this page for hardware. Your model runs on this PC.</p></div>
+<form id="ask">
+<label for="message">Message AXL</label>
+<div class="input-row"><input id="message" maxlength="450" autocomplete="off" placeholder="AXL, what are you curious about?"><button id="send" type="submit" disabled>Send</button></div>
+</form>
+<div class="actions"><button id="mic" type="button" disabled>Use local mic</button><button id="stop" type="button">Interrupt</button><button id="clear" type="button">Clear chat</button></div>
+<p id="voice" class="hint" role="status"></p>
+<label class="check"><input id="speak" type="checkbox" checked> Speak answers with a local system voice</label>
+</section>
+</main>
+<footer>LOCAL ONLY · NO CAMERA · NO SERIAL · NO MOTOR CONTROL</footer>
+</html>
