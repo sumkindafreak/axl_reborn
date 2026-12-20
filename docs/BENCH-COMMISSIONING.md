@@ -28,3 +28,31 @@ This is a planning and recording checklist, not an instruction to energise unkno
 - Record firmware version, board, servo config revision, test method, result and any remaining limitations. No deployment label until hardware testing passes.
 
 Local hardware calibration should not be published without review. Store private values outside Git using `local-calibration.json` or `local-hardware.json`.
+
+## Assignment 002 hardware evidence to collect when the bench phase starts
+
+Record each as verified or unknown. Leave hardware photos and calibration
+private unless their publication is approved.
+
+- Exact ESP32-S3 board/module, USB mode, usable GPIO and flash/PSRAM.
+- PCA9685 breakout model, logic supply and bus pull-up voltage, I2C address and
+  independently verified OE/output inhibit arrangement.
+- MPU6050 breakout and its identity, selected address and physical mounting
+  orientation; record whether it is absent.
+- Servo make/model and feedback type for both eye axes, jaw, yaw and each
+  piston; eye linkage arrangement, separate yaw confirmation, channel labels
+  and cable mapping.
+- Servo rail labelled voltage/current, branch fusing and connector ratings;
+  diagram of logic versus actuator power, grounding and local power isolation.
+- Neck geometry with a scale: fixed and moving attachment positions, pivot and
+  linkage travel, assembled neutral and where support, hard stops and guards
+  act. No guessed sweep, range or actuator coupling.
+- Document a supported, isolated state after stop, disconnect and loss of
+  motor power. Software Full Off does not prove the neck cannot fall.
+
+For logic-only acceptance, document independent support and disconnected
+servo V+ and servo leads, then use the existing diagnostic guide to record
+boot/status, the expected device identity where available, Full Off readback,
+optional MPU diagnostics (or absence), and SIM-only serial output. No head
+movement is expected or requested. Stop if isolation or board identity cannot
+be established; do not connect any actuator to resolve a diagnostic.
