@@ -1,0 +1,5 @@
+__pycache__/
+relay/private/
+firmware/AXL_PTT/axl_local.h
+*.bin
+.venv/

@@ -1,0 +1,42 @@
+name: AXL PTT review gates
+on:
+  push:
+    paths: ['ptt/**', '.github/workflows/axl-ptt.yml']
+  pull_request:
+    paths: ['ptt/**', '.github/workflows/axl-ptt.yml']
+permissions:
+  contents: read
+jobs:
+  relay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cryptography
+      - run: python -m unittest discover -s ptt/tests -v
+  arduino:
+    strategy:
+      fail-fast: false
+      matrix:
+        chip: [prev3, postv3]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - run: arduino-cli core install esp32:esp32@3.3.11 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - name: Compile active PTT path with synthetic credentials
+        shell: bash
+        run: |
+          cat > ptt/firmware/AXL_PTT/axl_local.h <<'DUMMY'
+          #pragma once
+          #define AXL_PAIRED 1
+          static constexpr char AXL_SSID[] = "test";
+          static constexpr char AXL_WIFI_PASSWORD[] = "ci-only-test";
+          static constexpr char AXL_URL[] = "https://192.168.0.100:8766/v1/ptt";
+          static constexpr char AXL_TOKEN[] = "synthetic";
+          static constexpr char AXL_CERT[] = "synthetic";
+          static constexpr unsigned long AXL_PAIR_EPOCH = 1797840000UL;
+          DUMMY
+          arduino-cli compile --fqbn esp32:esp32:esp32p4:ChipVariant=${{ matrix.chip }},PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all ptt/firmware/AXL_PTT
