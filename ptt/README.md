@@ -8,6 +8,8 @@ Hold the physical button to record; release to send one utterance and hear AXL a
 
 Use Windows 10/11 with Python 3.11+, Windows PowerShell 5.1, an installed desktop English speech recognizer/dictation engine and an installed local voice. Use the normal Windows local speech components, not an online dictation service. Keep Ollama bound to loopback; install a local model independently and get its exact name from `ollama list`. The relay probes local model/voice availability at startup, but recognition quality must be tested on the PC. No model or packages are downloaded at runtime.
 
+To check voice on the PC before the board arrives, run `py -3 relay\check_pc.py --model YOUR_LOCAL_MODEL` from this folder. It makes a known test WAV in memory, runs it through Windows recognition and the installed local model, and plays the reply on the PC speakers. No microphone, LAN listener, Wi-Fi credentials or P4 needed. If it stops, the last `PASS` shows which stage to check next.
+
 In a terminal in this folder, use `ipconfig` to find the PC's home network IPv4. Substitute that address and your model name below. A router DHCP reservation avoids having to pair again when Windows changes address.
 
 ```bat
@@ -24,6 +26,7 @@ Target: **Waveshare ESP32-P4-WIFI6-DEV-KIT**, with C6 Wi-Fi companion and ES8311
 
 - Disconnect servo power and servo leads; mechanically support the head if nearby. No camera connection is required.
 - With power off, wire a plain normally-open momentary switch between **GPIO27 (P6 header pin 37)** and **GND (P6 pin 40)**, only if the delivered schematic agrees. The sketch uses the internal pull-up. Don't connect the switch to 5 V or repurpose BOOT/RST. Plug only the matching vendor speaker into the speaker header.
+- Select the chip profile only after confirming the actual board and chip. The [exact-kit FAQ](https://docs.waveshare.com/ESP32-P4-WIFI6-DEV-KIT/FAQ) maps silkscreen Rev1.1 to chip v1.3 (`prev3`) and Rev1.2 to chip v3.1 (`postv3`). If the label is unclear or the detected chip disagrees, stop before flashing. CI compiles the profiles separately; it cannot establish which you have.
 - In Arduino IDE choose Espressif Arduino core 3.3.11 and ESP32P4 Dev Module (assuming the delivered revision matches that profile), PSRAM Enabled, 16 MB flash and the 8M / 3 MB app partition scheme. The larger flash setting describes the fitted chip; the selected partition occupies less than that. Use the vendor UART connector and Serial Monitor at 115200. Open `firmware/AXL_PTT/AXL_PTT.ino`; `axl_local.h` should have been generated beside it. With no pairing header the sketch runs inert. This review build is not an instruction to flash an unidentified board.
 - First prove the vendor speaker and microphone demos individually. Then try a one- to three-second press, speak, release, and expect one reply. Boot with the switch held, tap it briefly, hold longer than ten seconds, disconnect Wi-Fi and retry. These should not upload audio. Disconnect the PC relay and check bounded failure and recovery. Reconnect, repeat three turns, and measure time from release to first sound.
 

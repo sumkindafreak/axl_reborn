@@ -68,8 +68,10 @@ def verified_model(model):
         details.get("remote_model") or details.get("remote_host") or not meta.get("model_info")):
         raise ValueError("Could not verify local model metadata")
 
-def converse(model, pcm):
+def converse(model, pcm, *, on_transcript=None):
     transcript = speech("recognize", wave_bytes(pcm)).decode("utf-8").strip()[:600]
+    if on_transcript is not None:
+        on_transcript(transcript)
     if not transcript:
         reply = "I didn't catch that. Please try again."
     else:
@@ -80,7 +82,10 @@ def converse(model, pcm):
                 "You are AXL, a friendly animatronic robot. Reply in one or two short plain English sentences, without markup. "
                 "You have no access to tools, memory, camera or motors in this mode. Do not claim otherwise."},
                 {"role": "user", "content": transcript}]})
-        reply = result["message"]["content"].strip()[:220] or "I couldn't find the words for that."
+        reply = result["message"]["content"].strip()[:220]
+        if not reply and on_transcript is not None:
+            raise ValueError("The installed model returned no answer.")
+        reply = reply or "I couldn't find the words for that."
     return raw_audio(speech("speak", reply.encode("utf-8")))
 
 def make_handler(token, respond):
@@ -186,4 +191,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

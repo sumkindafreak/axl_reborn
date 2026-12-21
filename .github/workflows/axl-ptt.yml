@@ -17,6 +17,10 @@ jobs:
       - run: python -m pip install cryptography
       - run: python -m unittest discover -s ptt/tests -v
   arduino:
+    strategy:
+      fail-fast: false
+      matrix:
+        chip: [prev3, postv3]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -35,4 +39,4 @@ jobs:
           static constexpr char AXL_CERT[] = "synthetic";
           static constexpr unsigned long AXL_PAIR_EPOCH = 1797840000UL;
           DUMMY
-          arduino-cli compile --fqbn esp32:esp32:esp32p4:PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all ptt/firmware/AXL_PTT
+          arduino-cli compile --fqbn esp32:esp32:esp32p4:ChipVariant=${{ matrix.chip }},PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all ptt/firmware/AXL_PTT
