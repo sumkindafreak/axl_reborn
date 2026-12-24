@@ -17,3 +17,6 @@ Toby ordered the pictured Waveshare ESP32-P4-WIFI6-DEV-KIT, apparently bundle A.
 4. Add the isolated P4 media firmware/adapter only after those baselines are recorded. Trial a manual listen/speak round trip over a local link; add wake detection only after mic quality and echo behaviour are measured. ESP-SR supports P4 wake-word models; a custom “Hey AXL” model is not assumed. Check reconnect, latency, muted/disabled state and the no-device-output invariant before combining features.
 
 References: [Waveshare kit hardware and demos](https://www.waveshare.com/wiki/ESP32-P4-WIFI6-DEV-KIT), [Espressif ESP-SR on P4](https://docs.espressif.com/projects/esp-sr/en/latest/esp32p4/getting_started/readme.html), [WakeNet support](https://docs.espressif.com/projects/esp-sr/en/latest/wake_word_engine/README.html).
+
+## 24 December architecture decision
+Toby confirmed a single-P4 target for media, Wi-Fi and motion, with an external 16-channel PWM servo controller. This supersedes the earlier proposed separate S3 motion-controller path for the new target, but the S3 logic-only baseline and the tested P4 PTT firmware remain untouched. Ollama remains on the PC. The [head/neck research](INMOOV-HEAD-NECK-RESEARCH.md) defines the proposed logical slots, separate motion-task and I2C planning; no powered motion or pin allocation is released.
