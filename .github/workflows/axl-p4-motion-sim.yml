@@ -1,0 +1,23 @@
+name: AXL P4 motion simulation build
+on:
+  push:
+    paths: ['firmware/AXL_P4_Sim/**', 'firmware/AXL_Bench/src/PosePreview.hpp', 'sim/tests/motion_scheduler_test.cpp', 'scripts/test-host.sh', '.github/workflows/axl-p4-motion-sim.yml']
+  pull_request:
+    paths: ['firmware/AXL_P4_Sim/**', 'firmware/AXL_Bench/src/PosePreview.hpp', 'sim/tests/motion_scheduler_test.cpp', 'scripts/test-host.sh', '.github/workflows/axl-p4-motion-sim.yml']
+permissions:
+  contents: read
+jobs:
+  arduino:
+    strategy:
+      fail-fast: false
+      matrix:
+        chip: [prev3, postv3]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+      - run: arduino-cli core install esp32:esp32@3.3.11 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - run: cmp firmware/AXL_Bench/src/PosePreview.hpp firmware/AXL_P4_Sim/src/PosePreview.hpp
+      - run: arduino-cli compile --fqbn esp32:esp32:esp32p4:ChipVariant=${{ matrix.chip }},PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all firmware/AXL_P4_Sim
