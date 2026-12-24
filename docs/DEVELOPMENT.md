@@ -11,7 +11,7 @@ Milestone: **AXL OS v0.1.0 — The Reawakening**
 | ESP32-S3 Arduino logic-only bench | Implemented | Compile against Espressif core 3.3.11; no servo-power bench test yet |
 | MPU6050 optional diagnostics | Implemented | Fake-I2C tests; verify sensor identity, axes and zero on the physical bench |
 | Arduino diagnostic adapter | Preserved in v0.1.2 development | 51 fake-I2C checks; serial preview has no actuator route |
-| Arduino physical motion adapter | Blocked on hardware commissioning | Verify real hardware, disabled output circuitry, safe local arming and trajectories |
+| P4 physical motion adapter | Single-P4 + 16-channel PWM target agreed; hardware commissioning pending | Separate bounded motion task and pin/bus audit; verify breakout, output inhibit, independent support/stop and trajectories |
 | Real neck kinematics and coordinated trajectories | Blocked on mechanical measurements | Verify geometry and safe motion envelopes, load support, speed and acceleration |
 | AXL semantic pose preview | Implemented and host-tested | 2,065 model checks and 6 CLI checks; software-only simulated endpoints and capability masks |
 | Studio calibration and local transport | Planned | Editable physical calibration and authenticated transport not implemented |
