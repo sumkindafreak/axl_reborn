@@ -20,3 +20,7 @@ References: [Waveshare kit hardware and demos](https://www.waveshare.com/wiki/ES
 
 ## 24 December architecture decision
 Toby confirmed a single-P4 target for media, Wi-Fi and motion, with an external 16-channel PWM servo controller. This supersedes the earlier proposed separate S3 motion-controller path for the new target, but the S3 logic-only baseline and the tested P4 PTT firmware remain untouched. Ollama remains on the PC. The [head/neck research](INMOOV-HEAD-NECK-RESEARCH.md) defines the proposed logical slots, separate motion-task and I2C planning; no powered motion or pin allocation is released.
+
+### Camera development reference (Arduino-first)
+
+Waveshare's [Arduino 3.3.11 examples](https://github.com/waveshareteam/ESP32-P4-Platform/blob/main/examples/arduino/README.md) include an OV5647 [preview sketch](https://github.com/waveshareteam/ESP32-P4-Platform/blob/main/examples/arduino/examples/Camera_Preview/Camera_Preview.ino) using the Platform control bus. The preview assumes a display; the AXL target is a separate headless, operator-requested one-frame diagnostic. Keep it separate from PTT until compile and physical frame tests pass. No need to buy a screen. The existing PTT codec initializes the board I2C bus on GPIO7/8; verify one owner and camera driver compatibility before combining. Do not instantiate two independent drivers on those same pads. Reserve the second controller for motion subject to exact GPIO audit. No camera is enabled in PTT, and no camera frames or vision-based physical motion have been tested.
