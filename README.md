@@ -18,6 +18,7 @@ The repository now includes **AXL Bench v0.1.1**, a complete Arduino IDE sketch 
 - [Architecture and work plan](docs/ARCHITECTURE.md)
 - [Hardware and bench commissioning](docs/BENCH-COMMISSIONING.md)
 - [Run the logic-only pose preview](docs/POSE-PREVIEW.md)
+- [P4 motion scheduler simulation](docs/P4-MOTION-SIMULATION.md)
 - [Development tracker](docs/DEVELOPMENT.md)
 - [Provisional hardware profile](hardware/axl-head-v0.1.json)
 - [Upstream attribution and licence](NOTICE.md)

@@ -29,3 +29,10 @@ if "${repo_root}/.build/pose_preview_cli" SPEAKING 500 4 900 100 >/dev/null 2>&1
   exit 1
 fi
 echo "PASS: 6 end-to-end CLI checks"
+# Keep the standalone Arduino sketch self-contained without silently forking
+# the original preview implementation.
+cmp "${repo_root}/firmware/AXL_Bench/src/PosePreview.hpp" "${repo_root}/firmware/AXL_P4_Sim/src/PosePreview.hpp"
+"${CXX:-g++}" -std=c++17 -Wall -Wextra -Werror -pedantic \
+  -I"${repo_root}/firmware/AXL_P4_Sim/src" "${repo_root}/sim/tests/motion_scheduler_test.cpp" \
+  -o "${repo_root}/.build/motion_scheduler_test"
+"${repo_root}/.build/motion_scheduler_test"

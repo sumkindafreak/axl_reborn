@@ -13,6 +13,7 @@ Milestone: **AXL OS v0.1.0 — The Reawakening**
 | Arduino diagnostic adapter | Preserved in v0.1.2 development | 51 fake-I2C checks; serial preview has no actuator route |
 | P4 physical motion adapter | Single-P4 + 16-channel PWM target agreed; hardware commissioning pending | Separate bounded motion task and pin/bus audit; verify breakout, output inhibit, independent support/stop and trajectories |
 | Real neck kinematics and coordinated trajectories | Blocked on mechanical measurements | Verify geometry and safe motion envelopes, load support, speed and acceleration |
+| Single-P4 simulation scheduler | Implemented; model tests | [Motion simulation](P4-MOTION-SIMULATION.md); standalone task with two preview lanes and fault handling; compiler and hardware gates separate |
 | AXL semantic pose preview | Implemented and host-tested | 2,065 model checks and 6 CLI checks; software-only simulated endpoints and capability masks |
 | Studio calibration and local transport | Planned | Editable physical calibration and authenticated transport not implemented |
 | Local Brain Studio | Implemented; mock integration tested | PC-hosted Ollama, bounded recent dialogue, optional on-device voice, virtual jaw. Verify on Toby’s PC with a real model. |
