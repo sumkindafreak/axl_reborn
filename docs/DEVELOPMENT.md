@@ -6,7 +6,7 @@ Milestone: **AXL OS v0.1.0 — The Reawakening**
 | --- | --- | --- |
 | Independent `axl_reborn` repository | Established | Existing owner commit preserved |
 | Upstream ASTRO mapping audit | Complete for initial design | Pinned source and architecture notes |
-| AXL provisional head/neck inventory | Draft, owner mechanics confirmed | Confirm models, electrical ratings, wiring and exact mechanisms |
+| AXL provisional head/neck inventory | Reference research complete; fitted hardware unverified | [Original InMoov servo research](INMOOV-HEAD-NECK-RESEARCH.md); confirm roll master/slave vs independent vs passive, actual models, supply and linkage |
 | Host-only motion gate and pose mapping | Implemented | Run `bash scripts/test-host.sh`; synthetic calibration only |
 | ESP32-S3 Arduino logic-only bench | Implemented | Compile against Espressif core 3.3.11; no servo-power bench test yet |
 | MPU6050 optional diagnostics | Implemented | Fake-I2C tests; verify sensor identity, axes and zero on the physical bench |
