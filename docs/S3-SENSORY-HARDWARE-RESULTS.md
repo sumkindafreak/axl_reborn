@@ -62,3 +62,5 @@ Do not diagnose a lens fault from the unavailable API. Assess live preview first
 ### Image quality clarification — 20:01 UTC
 
 Owner discovered a plastic protective cover on the camera. This may explain the initial blurred image independently of autofocus support. Pause any autofocus driver change pending a new live picture after removal of the protective cover. Do not remove fixed optical parts or change wiring. Image improvement is not yet confirmed. The prior valid-frame and phone preview passes remain valid.
+
+At 20:05 UTC the owner reported the image is much clearer after removing the protective cover, although image quality is not ideal. The S3 camera is only a temporary test unit; the final AXL camera will be the same type, not this physical unit. Defer autofocus driver changes until the final module needs them. Next milestone: one explicitly requested picture interpreted by a local PC vision model, without modifying the working S3 firmware.
