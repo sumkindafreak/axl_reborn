@@ -30,3 +30,19 @@ Investigate sensor/driver autofocus support and an explicitly started local-netw
 
 ### Baseline clarification (same date)
 The second owner archive contained the identical 19 earlier files. The owner confirmed the installed v0.1.0 sketch had not been edited; the only reported change was the OPI PSRAM setting. Use the exact delivered v0.1.0 source as the next development baseline; preserve both original archives and the prior firmware. This is owner-confirmed source provenance, not independent readback of the flashed program.
+
+## V0.2.0-dev physical smoke test — 19:40 UTC
+
+Source delivered: `fb035f84fa5fe0059e9f52cc9faaabd6fee6203b`; [CI 52366950273](https://github.com/sumkindafreak/axl_reborn/actions/runs/52366950273) passed original and V0.2 Arduino core 3.3.11 compilation and host tests. Owner serial output identifies V0.2.0-dev.
+
+| Test | Observed | Status |
+|---|---|---|
+| Boot with PSRAM off | 0 bytes; CAMERA refused with explicit OPI PSRAM error | PASS (guard) |
+| Boot after enabling OPI | 16,777,216 bytes flash; 8,388,608 bytes PSRAM; 303,748 bytes free heap | PASS |
+| Boot peripheral state | Camera, SD and Wi-Fi off; servos not controlled | PASS (reported state) |
+| Camera | OV5640 PID 0x5640, JPEG 320 x 240, 3,806 bytes | PASS |
+| FOCUS | Native autofocus API not enabled in Arduino core; diagnostic reports unavailable without changing registers | PASS (guard); physical focus unverified |
+| Live preview | Await explicitly started private AP and browser test | PENDING |
+| SD notebook V0.2 | No new card tests reported | PENDING |
+
+Do not diagnose a lens fault from the unavailable API. Assess live preview first and investigate a pinned Arduino-compatible autofocus path without changing the known-good camera/SD configuration. The prior V0.1 physical pass remains independently recoverable. No credentials or images included.
