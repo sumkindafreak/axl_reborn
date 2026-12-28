@@ -46,3 +46,9 @@ Source delivered: `fb035f84fa5fe0059e9f52cc9faaabd6fee6203b`; [CI 52366950273](h
 | SD notebook V0.2 | No new card tests reported | PENDING |
 
 Do not diagnose a lens fault from the unavailable API. Assess live preview first and investigate a pinned Arduino-compatible autofocus path without changing the known-good camera/SD configuration. The prior V0.1 physical pass remains independently recoverable. No credentials or images included.
+
+### Autofocus compatibility investigation
+
+- [Espressif camera driver](https://github.com/espressif/esp32-camera) documents its optional OV5640 autofocus API and compile-time configuration. Enabling a macro in the sketch alone cannot add support to precompiled Arduino camera libraries.
+- [0015/ESP32-OV5640-AF release 0.1.1](https://github.com/0015/ESP32-OV5640-AF/releases/tag/0.1.1) (MIT-licensed project) provides an independent Arduino-compatible candidate using the existing sensor register callbacks. Audit before use: its current implementation stores signed bus errors in unsigned variables, performs unchecked writes, and selects continuous autofocus. Do not adopt it unchanged as a verified diagnostic. Prefer an explicitly triggered, bounded operation with checked bus transactions, no changes on boot, and recovery to the previous camera mode. Alternatively evaluate a compatible official driver build without overriding the known-good core.
+- Camera PID is not proof of motor supply or lens hardware. Do not apply the third-party project's AI-Thinker wiring modification to this V1695 board. First assess the live picture in good light and at a stable distance; if necessary identify this specific module's AF power path from documentation. No wiring change authorized or performed.
