@@ -1,0 +1,29 @@
+# S3 sensory bench — hardware results
+
+Date: 2026-12-28 (UTC). Temporary ESP32-S3 board; final controller remains ESP32-P4. No powered actuators, Wi-Fi, always-on capture or hardware changes to P4/Showduino.
+
+## Source provenance
+
+- Review firmware commit `7c01102389797fc670e01bf18216eff69d96cdf3`; Arduino core 3.3.11 target and host notebook checks passed, [run 52173207508](https://github.com/sumkindafreak/axl_reborn/actions/runs/52173207508).
+- Owner-provided `axl_reborn-main.zip` is an earlier archive of `ff094f097497ab4971a2b9f0556a0be60def38b5`. All 19 regular files match that Git tree byte-for-byte. SHA-256 `427cb858000111ab2d6cb1c4a6a05deaf8efea03a58e35ac447e2d318035eb1b`. It does not contain the S3 sensory sketch. Preserve it unchanged. Await the complete local flashed sketch folder before using it as an exact local-source baseline.
+- Test logs identify `AXL S3 sensory / SD notebook bench v0.1.0-dev`. They establish hardware behavior, not an independently read-back binary hash or the exact IDE version/configuration.
+
+## Owner-reported physical bench results
+
+| Test | Observed | Status |
+|---|---|---|
+| Flash | 16,777,216 bytes | PASS |
+| PSRAM | 8,388,608 bytes after OPI selection | PASS |
+| Camera | PID 0x5640, JPEG 320 x 240, 3,246 bytes | PASS (frame and boundary check) |
+| Card | 480 MiB, mounted | PASS |
+| SD probe | Write/read/delete reported pass | PASS |
+| Snapshot | `/AXL_S3_TEST/frame_000.jpg`, 3,250 bytes; write/read verification | PASS |
+| JPEG on PC | Opens as a recognisable but blurred desk image | PASS (viewability); focus quality pending |
+| Notebook | Explicit remember, power-cycle/reset and remount, same value recalled | PASS |
+| Forget | Not yet tested with disposable key | PENDING |
+
+Unknown-command messages before successful capture did not prevent the subsequent tests. The recall attempt before mounting correctly failed; recall after mount returned the expected value. Preserve the existing explicit-memory behavior and no-format/no-overwrite controls. No personally identifying memory content, images, credentials or SD contents are published in this report.
+
+## Next stage
+
+Investigate sensor/driver autofocus support and an explicitly started local-network camera preview. Keep the known-good sketch recoverable, camera/SD pin map unchanged, no automatic image retention, no public endpoint and no actuator output. Compile and test every new stage separately before physical acceptance.
