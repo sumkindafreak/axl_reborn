@@ -1,0 +1,26 @@
+name: AXL local brain console
+on:
+  pull_request:
+    paths:
+      - 'tools/vision_probe/**'
+      - '.github/workflows/axl-brain-console.yml'
+permissions:
+  contents: read
+jobs:
+  console-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: tools/vision_probe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_brain_console test_vision_probe
+      - run: python brain_console.py --help
