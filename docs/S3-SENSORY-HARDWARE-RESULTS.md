@@ -27,3 +27,6 @@ Unknown-command messages before successful capture did not prevent the subsequen
 ## Next stage
 
 Investigate sensor/driver autofocus support and an explicitly started local-network camera preview. Keep the known-good sketch recoverable, camera/SD pin map unchanged, no automatic image retention, no public endpoint and no actuator output. Compile and test every new stage separately before physical acceptance.
+
+### Baseline clarification (same date)
+The second owner archive contained the identical 19 earlier files. The owner confirmed the installed v0.1.0 sketch had not been edited; the only reported change was the OPI PSRAM setting. Use the exact delivered v0.1.0 source as the next development baseline; preserve both original archives and the prior firmware. This is owner-confirmed source provenance, not independent readback of the flashed program.

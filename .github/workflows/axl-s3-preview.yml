@@ -1,0 +1,44 @@
+name: AXL S3 preview bench
+on:
+  push:
+    paths:
+      - 'firmware/AXL_S3_Sensory_V02/**'
+      - 'firmware/tests/s3_preview_*.cpp'
+      - '.github/workflows/axl-s3-preview.yml'
+  pull_request:
+    paths:
+      - 'firmware/AXL_S3_Sensory_V02/**'
+      - 'firmware/tests/s3_preview_*.cpp'
+      - '.github/workflows/axl-s3-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=undefined firmware/tests/s3_preview_notebook.cpp -o /tmp/axl-note && /tmp/axl-note
+          g++ -std=c++17 -Wall -Wextra -Werror -pedantic -fsanitize=undefined firmware/tests/s3_preview_policy.cpp -o /tmp/axl-preview && /tmp/axl-preview
+          cmp firmware/AXL_S3_Sensory/src/Notebook.hpp firmware/AXL_S3_Sensory_V02/src/Notebook.hpp
+  arduino:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: arduino/setup-arduino-cli@v2
+      - run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.11
+      - run: |
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=default,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB --warnings all --output-dir .build/s3-v01 firmware/AXL_S3_Sensory
+          arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=default,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB --warnings all --output-dir .build/s3-v02 firmware/AXL_S3_Sensory_V02
