@@ -27,6 +27,8 @@ static bool sdReady = false;
 static std::string line;
 static bool overflow = false;
 static bool previewOn=false;
+static bool previewWifiRequested=false;
+static bool previewWifiShutdownUncertain=false;
 static axl::PreviewPolicy previewPolicy;
 static WebServer previewServer(80);
 #if AXL_NATIVE_AF
@@ -49,7 +51,7 @@ static void status() {
     (unsigned long)ESP.getFlashChipSize(), (unsigned long)ESP.getPsramSize(),
     (unsigned long)ESP.getFreeHeap());
   Serial.printf("CAMERA=%s SD=%s WiFi=%s SERVOS=not controlled\n",
-    cameraReady ? "initialised" : "off", sdReady ? "mounted" : "off", previewOn ? "private AP preview" : "off");
+    cameraReady ? "initialised" : "off", sdReady ? "mounted" : "off", previewOn ? "private AP preview" : (previewWifiShutdownUncertain ? "shutdown unconfirmed; reset required" : "off"));
   Serial.printf("Native autofocus API=%s\n", AXL_NATIVE_AF ? "compiled" : "not enabled in core");
   if (sdReady) Serial.printf("Card=%llu MiB\n", (unsigned long long)(SD_MMC.cardSize() / 1048576ULL));
 }
@@ -67,9 +69,20 @@ static void stopPreview() {
   if(previewOn) previewServer.stop();
   previewPolicy.stop();
   previewOn=false;
-  WiFi.softAPdisconnect(true);
-  WiFi.mode(WIFI_OFF);
-  Serial.println("Preview off; Wi-Fi disabled.");
+  // Do not clear/reconfigure the AP immediately before stopping it.
+  // ESP_ERR_WIFI_STOP_STATE can occur if another Wi-Fi operation overlaps stop.
+  if(previewWifiShutdownUncertain) {
+    Serial.println("ERR Wi-Fi shutdown unconfirmed; power cycle before restarting preview.");return;
+  }
+  if(!previewWifiRequested) { Serial.println("Preview already off.");return; }
+  previewWifiRequested=false;
+  const bool stopped=WiFi.mode(WIFI_OFF);
+  const bool modeOff=WiFi.getMode()==WIFI_MODE_NULL;
+  if(stopped && modeOff) Serial.println("PASS preview off; Wi-Fi reports disabled.");
+  else {
+    previewWifiShutdownUncertain=true;
+    Serial.println("ERR Wi-Fi shutdown unconfirmed; power cycle before restarting preview.");
+  }
 }
 static void frameResponse() {
   previewServer.sendHeader("Cache-Control","no-store, max-age=0");
@@ -102,13 +115,15 @@ static void preparePreviewRoutes() {
 static void startPreview() {
   if(!cameraReady) { Serial.println("ERR send CAMERA first");return; }
   if(previewOn) { Serial.println("Preview already active; PREVIEWOFF before restarting");return; }
+  if(previewWifiShutdownUncertain) { Serial.println("ERR power cycle before restarting preview");return; }
   WiFi.persistent(false);
-  if(!WiFi.mode(WIFI_AP)) { Serial.println("ERR Wi-Fi AP mode");WiFi.mode(WIFI_OFF);return; }
+  previewWifiRequested=true;
+  if(!WiFi.mode(WIFI_AP)) { Serial.println("ERR Wi-Fi AP mode");stopPreview();return; }
   char ssid[32], pass[25];
   snprintf(ssid,sizeof(ssid),"AXL-Bench-%04lx",(unsigned long)(esp_random()&0xffffu));
   snprintf(pass,sizeof(pass),"%08lx%08lx",(unsigned long)esp_random(),(unsigned long)esp_random());
   // Protected direct AP, exactly one station, no router connection, no stored credentials.
-  if(!WiFi.softAP(ssid,pass,1,false,1)) { Serial.println("ERR AP start");WiFi.mode(WIFI_OFF);return; }
+  if(!WiFi.softAP(ssid,pass,1,false,1)) { Serial.println("ERR AP start");stopPreview();return; }
   previewPolicy.start(millis());previewOn=true;previewServer.begin();
   Serial.printf("PASS preview AP %s\n",ssid);
   Serial.printf("Temporary Wi-Fi password (do not share): %s\n",pass);
@@ -283,7 +298,7 @@ static void command(const std::string& cmd) {
 void setup() {
   Serial.begin(115200);
   delay(1000);
-  Serial.println("\nAXL S3 sensory / SD notebook bench v0.2.0-dev");
+  Serial.println("\nAXL S3 sensory / SD notebook bench v0.2.1-dev");
   Serial.println("V1695 tested profile; motors disconnected; Wi-Fi off until PREVIEW; no automatic recording.");
   preparePreviewRoutes(); status(); help();
 }
