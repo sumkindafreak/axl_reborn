@@ -58,3 +58,7 @@ Do not diagnose a lens fault from the unavailable API. Assess live preview first
 - Owner confirmed the live camera picture displayed on the phone. Serial log also reports AP successfully started and the local browser URL. **PASS: private live preview, first session.**
 - End of session reported preview off and Wi-Fi disabled. A Wi-Fi default network-stack callback registration error (12308) appeared near shutdown. The firmware prints the shutdown message unconditionally, so independent radio-off verification and a second start/stop cycle remain pending. Investigate the exact Arduino-core teardown path before claiming repeatable operation.
 - No Wi-Fi credential, actual SSID, image, or raw log containing credentials is retained here. Image quality and physical autofocus are still unverified. SD notebook V0.2 regression test remains pending.
+
+### Image quality clarification — 20:01 UTC
+
+Owner discovered a plastic protective cover on the camera. This may explain the initial blurred image independently of autofocus support. Pause any autofocus driver change pending a new live picture after removal of the protective cover. Do not remove fixed optical parts or change wiring. Image improvement is not yet confirmed. The prior valid-frame and phone preview passes remain valid.
