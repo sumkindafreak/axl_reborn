@@ -40,3 +40,5 @@ jobs:
           static constexpr unsigned long AXL_PAIR_EPOCH = 1797840000UL;
           DUMMY
           arduino-cli compile --fqbn esp32:esp32:esp32p4:ChipVariant=${{ matrix.chip }},PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all ptt/firmware/AXL_PTT
+      - name: Compile isolated boot probe
+        run: arduino-cli compile --fqbn esp32:esp32:esp32p4:ChipVariant=${{ matrix.chip }},PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all ptt/firmware/AXL_P4_BootProbe
