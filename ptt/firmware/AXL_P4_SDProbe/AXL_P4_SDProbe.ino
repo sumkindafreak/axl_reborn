@@ -12,7 +12,7 @@ static bool overflow = false;
 static void status() {
   esp_chip_info_t chip = {};
   esp_chip_info(&chip);
-  Serial0.printf("AXL P4 SD probe v0.1.0-dev\nChip=%s revision=%u.%u cores=%u CPU=%u MHz\n",
+  Serial0.printf("AXL P4 SD probe v0.1.1-dev\nChip=%s revision=%u.%u cores=%u CPU=%u MHz\n",
     ESP.getChipModel(), unsigned(chip.revision / 100), unsigned(chip.revision % 100),
     unsigned(chip.cores), unsigned(ESP.getCpuFreqMHz()));
   Serial0.printf("Flash=%lu PSRAM=%lu Heap=%lu SD=%s\n",
@@ -26,12 +26,12 @@ static void mountSD() {
   // Exact kit schematic and Waveshare SD_Card example: 4-bit bus.
   // Its SD card power switch has a hardware pull-down; leave GPIO45 untouched.
   if (!SD_MMC.setPins(43, 44, 39, 40, 41, 42) ||
-      !SD_MMC.begin("/sdcard", false, false)) {
+      !SD_MMC.begin("/sdcard", false, false, SDMMC_FREQ_DEFAULT)) {
     Serial0.println("FAIL SD mount; no format or write attempted");
     return;
   }
   mounted = true;
-  Serial0.printf("PASS SD mounted, %llu MiB\n",
+  Serial0.printf("PASS SD mounted (4-bit, standard speed), %llu MiB\n",
     (unsigned long long)(SD_MMC.cardSize() / 1048576ULL));
 }
 
@@ -58,10 +58,17 @@ static void testSD() {
          memcmp(actual, payload, sizeof(payload)-1) == 0;
     f.close();
   } else ok = false;
-  const bool removed = SD_MMC.remove(path) && !SD_MMC.exists(path);
-  if (ok && removed) Serial0.println("PASS SD write/read/delete");
-  else Serial0.printf("FAIL SD test: read/write=%s cleanup=%s path=%s\n",
-    ok ? "ok" : "failed", removed ? "ok" : "failed", path);
+  if (!ok) {
+    Serial0.printf("FAIL SD read/write; leaving test path %s; unmounting\n", path);
+    SD_MMC.end(); mounted = false;
+    return;
+  }
+  if (SD_MMC.remove(path) && !SD_MMC.exists(path)) {
+    Serial0.println("PASS SD write/read/delete");
+  } else {
+    Serial0.printf("FAIL SD cleanup; leaving test path %s; unmounting\n", path);
+    SD_MMC.end(); mounted = false;
+  }
 }
 
 static void dispatch() {
