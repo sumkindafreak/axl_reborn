@@ -44,3 +44,5 @@ jobs:
         run: arduino-cli compile --fqbn esp32:esp32:esp32p4:ChipVariant=${{ matrix.chip }},PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all ptt/firmware/AXL_P4_BootProbe
       - name: Compile isolated SD probe
         run: arduino-cli compile --fqbn esp32:esp32:esp32p4:ChipVariant=${{ matrix.chip }},PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all ptt/firmware/AXL_P4_SDProbe
+      - name: Compile isolated audio-output probe
+        run: arduino-cli compile --fqbn esp32:esp32:esp32p4:ChipVariant=${{ matrix.chip }},PSRAM=enabled,FlashSize=16M,PartitionScheme=default_8MB --warnings all ptt/firmware/AXL_P4_AudioProbe
